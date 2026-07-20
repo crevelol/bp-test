@@ -2,6 +2,8 @@
 
 Arquitectura bajo el [modelo C4](https://c4model.com): contexto (C1), contenedores (C2) y componentes (C3).
 
+**Documento consolidado (PDF):** [BP_Banca_Internet_Arquitectura_C4.pdf](BP_Banca_Internet_Arquitectura_C4.pdf) — arquitectura C4, ADRs, normativa y diagramas en un solo entregable.
+
 **Enunciado:** [01-enunciado-reto-bp.md](01-enunciado-reto-bp.md)
 
 ---
@@ -69,6 +71,7 @@ Carpeta [ADR/](ADR/) — registro completo **ADR-001 … ADR-014** (paquete entr
 ```
 C4 Diagrams/
   README.md                          ← este archivo (respuestas §4)
+  BP_Banca_Internet_Arquitectura_C4.pdf  ← entregable consolidado
   01-enunciado-reto-bp.md
   08-normativa-entidades-financieras.md
   ADR/                               ← ADR-001 … ADR-014 (registro completo)
