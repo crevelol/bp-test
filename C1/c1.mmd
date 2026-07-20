@@ -1,0 +1,71 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "lineColor": "#334155",
+    "primaryTextColor": "#020617",
+    "edgeLabelBackground": "#FFFFFF"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "linear",
+    "nodeSpacing": 48,
+    "rankSpacing": 64,
+    "padding": 16
+  }
+}}%%
+flowchart TB
+
+    sysTitle["<b>C1 — Contexto: Banca Internet BP</b> &nbsp; <i>&lt;&lt;system context diagram&gt;&gt;</i><br/>Personas y sistemas externos. Detalle interno en C2 — Contenedores."]
+
+    cliente(["<b>Cliente BP</b><br/>[Person]<br/>Cliente de la entidad BP que utiliza los canales digitales."])
+
+    banca["<b>Sistema Banca Internet BP</b><br/>[Software System]<br/>Plataforma de banca digital para autenticacion, consulta de productos y movimientos, pagos, transferencias, administracion del perfil y preferencias de notificacion."]
+
+    core["<b>Plataforma Core</b><br/>[External Software System]<br/>Core bancario responsable de cuentas, productos, transacciones y reglas de negocio financieras."]
+    detalle["<b>Sistema Maestro de Clientes</b><br/>[External Software System]<br/>Sistema empresarial con informacion maestra y complementaria del cliente."]
+    idp["<b>Identity Provider (OAuth 2.0 / OIDC)</b><br/>[External Software System]<br/>Usuarios, credenciales, MFA y tokens (PKCE)."]
+    email["<b>Email Provider</b><br/>[External Software System]<br/>Envio de notificaciones por correo al cliente."]
+    push["<b>Push / SMS Provider</b><br/>[External Software System]<br/>Envio de notificaciones SMS y push."]
+    face["<b>Proveedor Biometria Facial</b><br/>[External Software System]<br/>Reconocimiento facial / liveness para onboarding."]
+    interbancario["<b>Red Interbancaria</b><br/>[External Software System]<br/>Compensacion de transferencias hacia otros bancos."]
+
+    %% --- Azul: Cliente usa el sistema ---
+    cliente -->|"Usa canales digitales"| banca
+
+    %% --- Morado punteado: Identidad ---
+    banca -.->|"Autentica usuarios<br/>OAuth 2.0 / OIDC + PKCE"| idp
+
+    %% --- Naranja: Core ---
+    banca -->|"Obtiene datos / ejecuta operaciones"| core
+
+    %% --- Slate: Otras integraciones ---
+    banca -->|"Consulta informacion del cliente"| detalle
+    banca -->|"Verifica identidad en onboarding"| face
+    banca -->|"Ejecuta transferencias interbancarias"| interbancario
+
+    %% --- Ambar: Notificaciones (solo sistema → provider) ---
+    banca -->|"Envia notificaciones por email"| email
+    banca -->|"Envia SMS y push"| push
+
+    classDef titulo fill:#EFF6FF,stroke:#0B4884,color:#0B4884,stroke-width:2px
+    classDef persona fill:#083F75,stroke:#06315C,color:#ffffff,stroke-width:2px
+    classDef sistema fill:#1168BD,stroke:#0B4884,color:#ffffff,stroke-width:2px
+    classDef externoProv fill:#8C8496,stroke:#736782,color:#ffffff,stroke-width:2px
+    classDef externoCore fill:#CCCCCC,stroke:#736782,color:#2A2A2A,stroke-width:2px
+
+    class sysTitle titulo
+    class cliente persona
+    class banca sistema
+    class idp,email,push,face,interbancario externoProv
+    class core,detalle externoCore
+
+    %% 0 Azul cliente
+    linkStyle 0 stroke:#1D4ED8,stroke-width:1.5px,color:#404040
+    %% 1 Morado IdP
+    linkStyle 1 stroke:#7E22CE,stroke-width:1.5px,color:#404040,stroke-dasharray:8 4
+    %% 2 Naranja Core
+    linkStyle 2 stroke:#C2410C,stroke-width:2px,color:#404040
+    %% 3-5 Slate detalle / face / interbancario
+    linkStyle 3,4,5 stroke:#334155,stroke-width:1.25px,color:#404040
+    %% 6-7 Ambar notificaciones
+    linkStyle 6,7 stroke:#B45309,stroke-width:1.5px,color:#404040

@@ -1,0 +1,63 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "lineColor": "#334155",
+    "primaryTextColor": "#020617",
+    "edgeLabelBackground": "#FFFFFF"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "linear",
+    "nodeSpacing": 36,
+    "rankSpacing": 48,
+    "padding": 12
+  }
+}}%%
+
+flowchart TB
+
+    sysTitle["<b>C3 — Componentes: Biometric Service  <<component diagram>>  Facial / liveness para onboarding. Login cotidiano autentica el IdP.</b>"]
+
+    bff_mobile["<b>BFF Mobile</b><br/>[Container: NestJS]<br/>Orquesta biometria desde el canal movil."]
+    onboarding_service["<b>Onboarding Service</b><br/>[Container: Java/Spring]<br/>Solicita verificacion facial en el alta."]
+
+    subgraph scope["Biometric Service<br/>[Container: Java/Spring]"]
+        direction TB
+        biometricapi["<b>BiometricAPI</b><br/>[Component: Spring MVC]<br/>Endpoints de sesion facial / liveness."]
+        livenesssessionmanager["<b>LivenessSessionManager</b><br/>[Component: Spring Bean]<br/>Crea y valida sesiones de captura."]
+        faceprovideradapter["<b>FaceProviderAdapter</b><br/>[Component: Spring Bean]<br/>Integra al proveedor de biometria facial."]
+        resiliencepolicy["<b>ResiliencePolicy</b><br/>[Component: Spring Bean]<br/>Timeout · Circuit Breaker · Retry."]
+        verificationresulthandler["<b>VerificationResultHandler</b><br/>[Component: Spring Bean]<br/>Normaliza score / match / rechazo."]
+        domaineventpublisher["<b>DomainEventPublisher</b><br/>[Component: Spring Bean]<br/>Publica resultado auditable."]
+    end
+
+    proveedor_biometria_facial["<b>Proveedor Biometria Facial</b><br/>[External Software System: HTTPS/API]<br/>Reconocimiento facial / liveness."]
+    eventos_de_dominio{{"<b>Eventos de Dominio</b><br/>[Container: Pub/Sub + colas]<br/>Acciones auditables y notificaciones."}}
+
+    bff_mobile -->|"Orquesta biometria<br/>[JSON/HTTPS]"| biometricapi
+    onboarding_service -->|"Solicita verificacion facial<br/>[JSON/HTTPS]"| biometricapi
+    biometricapi -->|"Gestiona sesion liveness"| livenesssessionmanager
+    biometricapi -->|"Delega verificacion"| faceprovideradapter
+    faceprovideradapter -->|"Aplica politicas de resiliencia"| resiliencepolicy
+    faceprovideradapter -->|"Verifica liveness / facial<br/>[HTTPS/API]"| proveedor_biometria_facial
+    faceprovideradapter -->|"Entrega resultado proveedor"| verificationresulthandler
+    verificationresulthandler -->|"Publica resultado"| domaineventpublisher
+    domaineventpublisher -->|"Publica eventos de dominio<br/>[async]"| eventos_de_dominio
+
+
+    classDef titulo fill:#EFF6FF,stroke:#0B4884,color:#0B4884,stroke-width:2px
+    classDef estiloNota fill:#FFF2CC,stroke:#D6B656,color:#78350F,stroke-width:1px
+    classDef persona fill:#083F75,stroke:#06315C,color:#ffffff,stroke-width:2px
+    classDef componente fill:#63BEF2,stroke:#2086C9,color:#ffffff,stroke-width:2px
+    classDef contenedor fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef almacen fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef externoProv fill:#8C8496,stroke:#736782,color:#ffffff,stroke-width:2px
+    classDef externoCore fill:#CCCCCC,stroke:#736782,color:#2A2A2A,stroke-width:2px
+    classDef boundaryStyle fill:#FFFFFF,stroke:#666666,color:#333333,stroke-width:2px,stroke-dasharray: 8 4
+
+    class sysTitle titulo
+    class biometricapi,livenesssessionmanager,faceprovideradapter,resiliencepolicy,verificationresulthandler,domaineventpublisher componente
+    class bff_mobile,onboarding_service contenedor
+    class eventos_de_dominio almacen
+    class proveedor_biometria_facial externoProv
+    class scope boundaryStyle

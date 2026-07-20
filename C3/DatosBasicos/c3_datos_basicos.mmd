@@ -1,0 +1,69 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "lineColor": "#334155",
+    "primaryTextColor": "#020617",
+    "edgeLabelBackground": "#FFFFFF"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "linear",
+    "nodeSpacing": 36,
+    "rankSpacing": 48,
+    "padding": 12
+  }
+}}%%
+
+flowchart TB
+
+    sysTitle["<b>C3 — Componentes: Datos Basicos  <<component diagram>>  Cache-Aside solo lecturas estables. Movimientos y Perfil Detalle NO usan cache.</b>"]
+
+    bff_web_mobile["<b>BFF Web / Mobile</b><br/>[Container: NestJS]<br/>Orquesta consulta de productos y cuentas."]
+
+    subgraph scope["Datos Basicos<br/>[Container: Java/Spring]"]
+        direction TB
+        customerapi["<b>CustomerAPI</b><br/>[Component: Spring MVC]<br/>Endpoints de productos, cuentas y catalogos."]
+        cacheasidepolicy["<b>CacheAsidePolicy</b><br/>[Component: Spring Bean]<br/>get → miss → load → put."]
+        ttl_policy["<b>TTL_Policy</b><br/>[Component: Spring Bean]<br/>Expiracion de claves."]
+        invalidation_policy["<b>Invalidation_Policy</b><br/>[Component: Spring Bean]<br/>Invalida cache en escritura."]
+        customerrepository["<b>CustomerRepository</b><br/>[Component: Spring Bean]<br/>Carga origen desde Plataforma Core."]
+        domaineventpublisher["<b>DomainEventPublisher</b><br/>[Component: Spring Bean]<br/>Publica acciones auditables."]
+        refreshahead_policy["<b>RefreshAhead_Policy</b><br/>[Component: Spring Bean]<br/>Warm-up proactivo de claves calientes."]
+    end
+
+    cache_lecturas_estables[("<b>Cache Lecturas Estables</b><br/>[Container: Redis]<br/>Cache-Aside + TTL + invalidacion.")]
+    plataforma_core["<b>Plataforma Core</b><br/>[External Software System: HTTPS/API]<br/>Datos basicos, movimientos y productos."]
+    eventos_de_dominio{{"<b>Eventos de Dominio</b><br/>[Container: Pub/Sub + colas]<br/>Acciones auditables y notificaciones."}}
+
+    nota["<b>Nota — Alcance del cache</b><br/>SI: basicos / productos / catalogos<br/>NO: movimientos · perfil detalle"]
+
+    bff_web_mobile -->|"Orquesta datos basicos<br/>[JSON/HTTPS]"| customerapi
+    customerapi -->|"Consulta con Cache-Aside"| cacheasidepolicy
+    cacheasidepolicy -->|"get / put + TTL<br/>[Redis]"| cache_lecturas_estables
+    cacheasidepolicy -->|"miss: load origen"| customerrepository
+    customerrepository -->|"Consulta productos y cuentas<br/>[HTTPS/API]"| plataforma_core
+    ttl_policy -->|"Aplica expiracion<br/>[Redis]"| cache_lecturas_estables
+    invalidation_policy -->|"Invalida en escritura<br/>[Redis]"| cache_lecturas_estables
+    refreshahead_policy -->|"Warm-up proactivo<br/>[Redis]"| cache_lecturas_estables
+    customerapi -->|"Publica accion auditable"| domaineventpublisher
+    domaineventpublisher -->|"Publica eventos de dominio<br/>[async]"| eventos_de_dominio
+    cacheasidepolicy -.->|"Solo lecturas estables"| nota
+
+
+    classDef titulo fill:#EFF6FF,stroke:#0B4884,color:#0B4884,stroke-width:2px
+    classDef estiloNota fill:#FFF2CC,stroke:#D6B656,color:#78350F,stroke-width:1px
+    classDef persona fill:#083F75,stroke:#06315C,color:#ffffff,stroke-width:2px
+    classDef componente fill:#63BEF2,stroke:#2086C9,color:#ffffff,stroke-width:2px
+    classDef contenedor fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef almacen fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef externoProv fill:#8C8496,stroke:#736782,color:#ffffff,stroke-width:2px
+    classDef externoCore fill:#CCCCCC,stroke:#736782,color:#2A2A2A,stroke-width:2px
+    classDef boundaryStyle fill:#FFFFFF,stroke:#666666,color:#333333,stroke-width:2px,stroke-dasharray: 8 4
+
+    class sysTitle titulo
+    class nota estiloNota
+    class customerapi,cacheasidepolicy,ttl_policy,invalidation_policy,customerrepository,domaineventpublisher,refreshahead_policy componente
+    class bff_web_mobile contenedor
+    class cache_lecturas_estables,eventos_de_dominio almacen
+    class plataforma_core externoCore
+    class scope boundaryStyle

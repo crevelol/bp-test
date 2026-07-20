@@ -1,0 +1,57 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "lineColor": "#334155",
+    "primaryTextColor": "#020617",
+    "edgeLabelBackground": "#FFFFFF"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "linear",
+    "nodeSpacing": 36,
+    "rankSpacing": 48,
+    "padding": 12
+  }
+}}%%
+
+flowchart TB
+
+    sysTitle["<b>C3 — Componentes: Auditoria  <<component diagram>>  Traza append-only de todas las acciones publicadas a Eventos de Dominio.</b>"]
+
+    eventos_de_dominio{{"<b>Eventos de Dominio</b><br/>[Container: Pub/Sub + colas]<br/>Entrega eventos auditables."}}
+
+    subgraph scope["Auditoria<br/>[Container: Node.js / Lambda]"]
+        direction TB
+        auditeventconsumer["<b>AuditEventConsumer</b><br/>[Component: Lambda Handler]<br/>Consume eventos auditables del bus."]
+        auditnormalizer["<b>AuditNormalizer</b><br/>[Component: Node.js Module]<br/>Normaliza correlation ID, actor, accion y timestamp."]
+        appendonlywriter["<b>AppendOnlyWriter</b><br/>[Component: Node.js Module]<br/>Persiste traza inmutable append-only."]
+        auditqueryapi["<b>AuditQueryAPI</b><br/>[Component: Express]<br/>Consulta de trazas para compliance."]
+    end
+
+    bd_auditoria[("<b>BD Auditoria</b><br/>[Container: PostgreSQL]<br/>Registro append-only.")]
+
+    nota["<b>Nota — Alcance</b><br/>Productores: MS + Gateway (AuthZ)<br/>Correlation ID desde API Gateway"]
+
+    eventos_de_dominio -->|"Entrega eventos<br/>[cola]"| auditeventconsumer
+    auditeventconsumer -->|"Pasa evento crudo"| auditnormalizer
+    auditnormalizer -->|"Entrega evento normalizado"| appendonlywriter
+    appendonlywriter -->|"Persiste traza append-only<br/>[SQL/TLS]"| bd_auditoria
+    auditqueryapi -->|"Lee trazas<br/>[SQL/TLS]"| bd_auditoria
+    auditnormalizer -.->|"correlation / compliance"| nota
+
+
+    classDef titulo fill:#EFF6FF,stroke:#0B4884,color:#0B4884,stroke-width:2px
+    classDef estiloNota fill:#FFF2CC,stroke:#D6B656,color:#78350F,stroke-width:1px
+    classDef persona fill:#083F75,stroke:#06315C,color:#ffffff,stroke-width:2px
+    classDef componente fill:#63BEF2,stroke:#2086C9,color:#ffffff,stroke-width:2px
+    classDef contenedor fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef almacen fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef externoProv fill:#8C8496,stroke:#736782,color:#ffffff,stroke-width:2px
+    classDef externoCore fill:#CCCCCC,stroke:#736782,color:#2A2A2A,stroke-width:2px
+    classDef boundaryStyle fill:#FFFFFF,stroke:#666666,color:#333333,stroke-width:2px,stroke-dasharray: 8 4
+
+    class sysTitle titulo
+    class nota estiloNota
+    class auditeventconsumer,auditnormalizer,appendonlywriter,auditqueryapi componente
+    class eventos_de_dominio,bd_auditoria almacen
+    class scope boundaryStyle

@@ -1,0 +1,60 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "lineColor": "#334155",
+    "primaryTextColor": "#020617",
+    "edgeLabelBackground": "#FFFFFF"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "linear",
+    "nodeSpacing": 36,
+    "rankSpacing": 48,
+    "padding": 12
+  }
+}}%%
+
+flowchart TB
+
+    sysTitle["<b>C3 — Componentes: Onboarding Service  <<component diagram>>  Biometric, Identity y Preferencias son containers de soporte.</b>"]
+
+    bff_mobile["<b>BFF Mobile</b><br/>[Container: NestJS]<br/>Orquesta onboarding solo desde el canal movil."]
+
+    subgraph scope["Onboarding Service<br/>[Container: Java/Spring]"]
+        direction TB
+        onboardingorchestrator["<b>OnboardingOrchestrator</b><br/>[Component: Spring Bean]<br/>Orquesta alta: biometria → identity → preferencias."]
+        notificationprefsinitializer["<b>NotificationPrefsInitializer</b><br/>[Component: Spring Bean]<br/>Inicializa canales Email / SMS / Push."]
+        domaineventpublisher["<b>DomainEventPublisher</b><br/>[Component: Spring Bean]<br/>Publica acciones auditables del alta."]
+        ingressmethodactivator["<b>IngressMethodActivator</b><br/>[Component: Spring Bean]<br/>Activa metodos de ingreso post-alta."]
+    end
+
+    biometric_service["<b>Biometric Service</b><br/>[Container: Java/Spring]<br/>Facial / liveness en onboarding."]
+    identity_service["<b>Identity Service</b><br/>[Container: Java/Spring]<br/>Asociacion IdP↔Cliente BP."]
+    preferencias_notificacion["<b>Preferencias Notificacion</b><br/>[Container: Java/Spring]<br/>Dueno de canales Email / SMS / Push."]
+    eventos_de_dominio{{"<b>Eventos de Dominio</b><br/>[Container: Pub/Sub + colas]<br/>Acciones auditables y notificaciones."}}
+
+    bff_mobile -->|"Orquesta onboarding<br/>[JSON/HTTPS]"| onboardingorchestrator
+    onboardingorchestrator -->|"Solicita verificacion facial<br/>[JSON/HTTPS]"| biometric_service
+    onboardingorchestrator -->|"Asocia cliente con Identity<br/>[JSON/HTTPS]"| identity_service
+    onboardingorchestrator -->|"Inicializa preferencias"| notificationprefsinitializer
+    onboardingorchestrator -->|"Activa metodos de ingreso"| ingressmethodactivator
+    onboardingorchestrator -->|"Publica accion auditable"| domaineventpublisher
+    notificationprefsinitializer -->|"Inicializa canales<br/>[JSON/HTTPS]"| preferencias_notificacion
+    domaineventpublisher -->|"Publica eventos de dominio<br/>[async]"| eventos_de_dominio
+
+
+    classDef titulo fill:#EFF6FF,stroke:#0B4884,color:#0B4884,stroke-width:2px
+    classDef estiloNota fill:#FFF2CC,stroke:#D6B656,color:#78350F,stroke-width:1px
+    classDef persona fill:#083F75,stroke:#06315C,color:#ffffff,stroke-width:2px
+    classDef componente fill:#63BEF2,stroke:#2086C9,color:#ffffff,stroke-width:2px
+    classDef contenedor fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef almacen fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef externoProv fill:#8C8496,stroke:#736782,color:#ffffff,stroke-width:2px
+    classDef externoCore fill:#CCCCCC,stroke:#736782,color:#2A2A2A,stroke-width:2px
+    classDef boundaryStyle fill:#FFFFFF,stroke:#666666,color:#333333,stroke-width:2px,stroke-dasharray: 8 4
+
+    class sysTitle titulo
+    class onboardingorchestrator,notificationprefsinitializer,domaineventpublisher,ingressmethodactivator componente
+    class bff_mobile,biometric_service,identity_service,preferencias_notificacion contenedor
+    class eventos_de_dominio almacen
+    class scope boundaryStyle

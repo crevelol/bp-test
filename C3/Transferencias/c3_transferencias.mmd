@@ -1,0 +1,74 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "lineColor": "#334155",
+    "primaryTextColor": "#020617",
+    "edgeLabelBackground": "#FFFFFF"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "linear",
+    "nodeSpacing": 36,
+    "rankSpacing": 48,
+    "padding": 12
+  }
+}}%%
+
+flowchart TB
+
+    sysTitle["<b>C3 — Componentes: Transferencias  <<component diagram>>  Propias e interbancarias. Saga + compensaciones. Circuit Breaker / Retry / Idempotency.</b>"]
+
+    bff_web_mobile["<b>BFF Web / Mobile</b><br/>[Container: NestJS]<br/>Orquesta transferencias del cliente."]
+
+    subgraph scope["Transferencias<br/>[Container: Java/Spring]"]
+        direction TB
+        transfercontroller["<b>TransferController</b><br/>[Component: Spring MVC]<br/>Endpoints HTTP del contenedor."]
+        transferservice["<b>TransferService</b><br/>[Component: Spring Bean]<br/>Caso de uso de transferencia."]
+        transfervalidator["<b>TransferValidator</b><br/>[Component: Spring Bean]<br/>Limites, fondos, MFA step-up."]
+        fraudvalidation["<b>FraudValidation</b><br/>[Component: Spring Bean]<br/>Reglas antifraude previas a la saga."]
+        sagaorchestrator["<b>SagaOrchestrator</b><br/>[Component: Spring Bean]<br/>Orquesta pasos y compensaciones."]
+        corebankingadapter["<b>CoreBankingAdapter</b><br/>[Component: Spring Bean]<br/>Debitos / creditos en Core (propias)."]
+        interbankadapter["<b>InterbankAdapter</b><br/>[Component: Spring Bean]<br/>Compensacion hacia otros bancos."]
+        resiliencepolicy["<b>ResiliencePolicy</b><br/>[Component: Spring Bean]<br/>Circuit Breaker · Retry · Idempotency Key."]
+        domaineventpublisher["<b>DomainEventPublisher</b><br/>[Component: Spring Bean]<br/>Publica eventos de dominio / auditoria."]
+    end
+
+    plataforma_core["<b>Plataforma Core</b><br/>[External Software System: HTTPS/API]<br/>Ejecuta transferencia propia."]
+    red_interbancaria["<b>Red Interbancaria</b><br/>[External Software System: HTTPS/API]<br/>Compensacion de transferencias."]
+    eventos_de_dominio{{"<b>Eventos de Dominio</b><br/>[Container: Pub/Sub + colas]<br/>Acciones auditables y notificaciones."}}
+
+    nota["<b>Nota — Resiliencia</b><br/>Circuit Breaker · Retry · Idempotency Key<br/>(ADR-007 / Dynamic)"]
+
+    bff_web_mobile -->|"Orquesta transferencias<br/>[JSON/HTTPS]"| transfercontroller
+    transfercontroller -->|"Delega caso de uso"| transferservice
+    transferservice -->|"Valida transferencia"| transfervalidator
+    transfervalidator -->|"Evalua antifraude"| fraudvalidation
+    fraudvalidation -->|"Inicia saga"| sagaorchestrator
+    sagaorchestrator -->|"Aplica politicas de resiliencia"| resiliencepolicy
+    sagaorchestrator -->|"Ejecuta paso Core"| corebankingadapter
+    sagaorchestrator -->|"Ejecuta paso interbancario"| interbankadapter
+    sagaorchestrator -->|"Publica resultado"| domaineventpublisher
+    corebankingadapter -->|"Ejecuta transferencia propia<br/>[HTTPS/API]"| plataforma_core
+    interbankadapter -->|"Transferencia interbancaria<br/>[HTTPS/API]"| red_interbancaria
+    domaineventpublisher -->|"Publica eventos de dominio<br/>[async]"| eventos_de_dominio
+    resiliencepolicy -.->|"Circuit Breaker / Retry / Idempotency"| nota
+
+
+    classDef titulo fill:#EFF6FF,stroke:#0B4884,color:#0B4884,stroke-width:2px
+    classDef estiloNota fill:#FFF2CC,stroke:#D6B656,color:#78350F,stroke-width:1px
+    classDef persona fill:#083F75,stroke:#06315C,color:#ffffff,stroke-width:2px
+    classDef componente fill:#63BEF2,stroke:#2086C9,color:#ffffff,stroke-width:2px
+    classDef contenedor fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef almacen fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef externoProv fill:#8C8496,stroke:#736782,color:#ffffff,stroke-width:2px
+    classDef externoCore fill:#CCCCCC,stroke:#736782,color:#2A2A2A,stroke-width:2px
+    classDef boundaryStyle fill:#FFFFFF,stroke:#666666,color:#333333,stroke-width:2px,stroke-dasharray: 8 4
+
+    class sysTitle titulo
+    class nota estiloNota
+    class transfercontroller,transferservice,transfervalidator,fraudvalidation,sagaorchestrator,corebankingadapter,interbankadapter,resiliencepolicy,domaineventpublisher componente
+    class bff_web_mobile contenedor
+    class eventos_de_dominio almacen
+    class red_interbancaria externoProv
+    class plataforma_core externoCore
+    class scope boundaryStyle

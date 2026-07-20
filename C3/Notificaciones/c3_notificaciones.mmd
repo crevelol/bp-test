@@ -1,0 +1,71 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "lineColor": "#334155",
+    "primaryTextColor": "#020617",
+    "edgeLabelBackground": "#FFFFFF"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "linear",
+    "nodeSpacing": 36,
+    "rankSpacing": 48,
+    "padding": 12
+  }
+}}%%
+
+flowchart TB
+
+    sysTitle["<b>C3 — Componentes: Notificaciones  <<component diagram>>  Consulta Preferencias por API (ADR-010). Minimo 2 canales: Email y Push/SMS.</b>"]
+
+    eventos_de_dominio{{"<b>Eventos de Dominio</b><br/>[Container: Pub/Sub + colas]<br/>Entrega eventos notificados."}}
+
+    subgraph scope["Notificaciones<br/>[Container: Node.js / Lambda]"]
+        direction TB
+        domaineventconsumer["<b>DomainEventConsumer</b><br/>[Component: Lambda Handler]<br/>Consume eventos notificados."]
+        idempotencyguard["<b>IdempotencyGuard</b><br/>[Component: Node.js Module]<br/>Evita notificaciones duplicadas."]
+        notificationrouter["<b>NotificationRouter</b><br/>[Component: Node.js Module]<br/>Decide si notificar y con que plantilla."]
+        prefsapiclient["<b>PrefsApiClient</b><br/>[Component: Node.js Module]<br/>Consulta canal preferido por cliente."]
+        emailadapter["<b>EmailAdapter</b><br/>[Component: Node.js Module]<br/>Envia correo."]
+        pushsmsadapter["<b>PushSmsAdapter</b><br/>[Component: Node.js Module]<br/>Envia SMS / Push."]
+    end
+
+    preferencias_notificacion["<b>Preferencias Notificacion</b><br/>[Container: Java/Spring]<br/>Dueno de canales Email / SMS / Push."]
+    email_provider["<b>Email Provider</b><br/>[External Software System: HTTPS]<br/>Envio de notificaciones por correo."]
+    push_sms_provider["<b>Push / SMS Provider</b><br/>[External Software System: HTTPS]<br/>Envio de notificaciones SMS y push."]
+    cliente_bp(["<b>Cliente BP</b><br/>[Person]<br/>Recibe notificaciones de movimientos."])
+
+    nota["<b>Nota — ADR-010</b><br/>Notificaciones → Prefs API → Prefs DB<br/>No accede directo a Prefs DB"]
+
+    eventos_de_dominio -->|"Entrega eventos<br/>[cola]"| domaineventconsumer
+    domaineventconsumer -->|"Pasa evento"| idempotencyguard
+    idempotencyguard -->|"Evento unico"| notificationrouter
+    notificationrouter -->|"Consulta preferencias de canal"| prefsapiclient
+    prefsapiclient -->|"Consulta canal<br/>[JSON/HTTPS]"| preferencias_notificacion
+    notificationrouter -->|"Enruta a email"| emailadapter
+    notificationrouter -->|"Enruta a SMS / Push"| pushsmsadapter
+    emailadapter -->|"Envia notificacion email<br/>[HTTPS]"| email_provider
+    pushsmsadapter -->|"Envia SMS / Push<br/>[HTTPS]"| push_sms_provider
+    email_provider -->|"Notifica al cliente"| cliente_bp
+    push_sms_provider -->|"Notifica al cliente"| cliente_bp
+    prefsapiclient -.->|"Dueño del dato = Preferencias"| nota
+
+
+    classDef titulo fill:#EFF6FF,stroke:#0B4884,color:#0B4884,stroke-width:2px
+    classDef estiloNota fill:#FFF2CC,stroke:#D6B656,color:#78350F,stroke-width:1px
+    classDef persona fill:#083F75,stroke:#06315C,color:#ffffff,stroke-width:2px
+    classDef componente fill:#63BEF2,stroke:#2086C9,color:#ffffff,stroke-width:2px
+    classDef contenedor fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef almacen fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef externoProv fill:#8C8496,stroke:#736782,color:#ffffff,stroke-width:2px
+    classDef externoCore fill:#CCCCCC,stroke:#736782,color:#2A2A2A,stroke-width:2px
+    classDef boundaryStyle fill:#FFFFFF,stroke:#666666,color:#333333,stroke-width:2px,stroke-dasharray: 8 4
+
+    class sysTitle titulo
+    class nota estiloNota
+    class cliente_bp persona
+    class domaineventconsumer,idempotencyguard,notificationrouter,prefsapiclient,emailadapter,pushsmsadapter componente
+    class preferencias_notificacion contenedor
+    class eventos_de_dominio almacen
+    class email_provider,push_sms_provider externoProv
+    class scope boundaryStyle

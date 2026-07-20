@@ -1,0 +1,63 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "lineColor": "#334155",
+    "primaryTextColor": "#020617",
+    "edgeLabelBackground": "#FFFFFF"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "linear",
+    "nodeSpacing": 36,
+    "rankSpacing": 48,
+    "padding": 12
+  }
+}}%%
+
+flowchart TB
+
+    sysTitle["<b>C3 — Componentes: Perfil Detalle  <<component diagram>>  Detalle desde sistema independiente. Sin cache. ResiliencePolicy hacia Detalle.</b>"]
+
+    bff_web_mobile["<b>BFF Web / Mobile</b><br/>[Container: NestJS]<br/>Orquesta consulta de perfil detalle del cliente."]
+
+    subgraph scope["Perfil Detalle<br/>[Container: Java/Spring]"]
+        direction TB
+        perfilapi["<b>PerfilAPI</b><br/>[Component: Spring MVC]<br/>Endpoints de detalle de cliente."]
+        perfilqueryservice["<b>PerfilQueryService</b><br/>[Component: Spring Bean]<br/>Caso de uso de consulta de detalle."]
+        detalleclienteadapter["<b>DetalleClienteAdapter</b><br/>[Component: Spring Bean]<br/>Integra Sistema Detalle Cliente."]
+        resiliencepolicy["<b>ResiliencePolicy</b><br/>[Component: Spring Bean]<br/>Timeout · Circuit Breaker · Retry (lectura)."]
+        domaineventpublisher["<b>DomainEventPublisher</b><br/>[Component: Spring Bean]<br/>Publica acciones auditables."]
+    end
+
+    sistema_detalle["<b>Sistema Detalle Cliente</b><br/>[External Software System: HTTPS/API]<br/>Informacion complementaria del cliente."]
+    eventos_de_dominio{{"<b>Eventos de Dominio</b><br/>[Container Queue: Pub/Sub + colas]<br/>Acciones auditables y notificaciones."}}
+
+    nota["<b>Nota — Alcance del cache</b><br/>NO cache local (ADR-009)<br/>Frescura / bajo valor de hit-rate"]
+
+    bff_web_mobile -->|"Orquesta perfil<br/>[JSON/HTTPS]"| perfilapi
+    perfilapi -->|"Delega consulta"| perfilqueryservice
+    perfilqueryservice -->|"Aplica politicas de resiliencia"| resiliencepolicy
+    perfilqueryservice -->|"Carga detalle"| detalleclienteadapter
+    detalleclienteadapter -->|"Consulta detalle del cliente<br/>[HTTPS/API]"| sistema_detalle
+    perfilapi -->|"Publica accion auditable"| domaineventpublisher
+    domaineventpublisher -->|"Publica eventos de dominio<br/>[async]"| eventos_de_dominio
+    perfilqueryservice -.->|"Sin cache local"| nota
+
+
+    classDef titulo fill:#EFF6FF,stroke:#0B4884,color:#0B4884,stroke-width:2px
+    classDef estiloNota fill:#FFF2CC,stroke:#D6B656,color:#78350F,stroke-width:1px
+    classDef persona fill:#083F75,stroke:#06315C,color:#ffffff,stroke-width:2px
+    classDef componente fill:#63BEF2,stroke:#2086C9,color:#ffffff,stroke-width:2px
+    classDef contenedor fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef almacen fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef externoProv fill:#8C8496,stroke:#736782,color:#ffffff,stroke-width:2px
+    classDef externoCore fill:#CCCCCC,stroke:#736782,color:#2A2A2A,stroke-width:2px
+    classDef boundaryStyle fill:#FFFFFF,stroke:#666666,color:#333333,stroke-width:2px,stroke-dasharray: 8 4
+
+    class sysTitle titulo
+    class nota estiloNota
+    class perfilapi,perfilqueryservice,detalleclienteadapter,resiliencepolicy,domaineventpublisher componente
+    class bff_web_mobile contenedor
+    class eventos_de_dominio almacen
+    class sistema_detalle externoCore
+    class scope boundaryStyle

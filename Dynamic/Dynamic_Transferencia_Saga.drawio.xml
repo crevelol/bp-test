@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" version="29.0.3">
+  <diagram name="Dynamic Transferencia Saga" id="dynSaga001">
+    <mxGraphModel dx="2200" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="2" value="&lt;b&gt;Dynamic — Transferencia interbancaria (Saga + compensacion)&lt;/b&gt; &amp;nbsp; &lt;i&gt;&amp;lt;&amp;lt;dynamic diagram&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;Flujo runtime. Componentes en C3/Transferencias. Resiliencia ADR-003 / ADR-007. Flechas numeradas = secuencia temporal." style="text;html=1;strokeColor=#0B4884;fillColor=#EFF6FF;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=12;fontColor=#0B4884;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1400" height="56" as="geometry" />
+        </mxCell>
+
+        <object placeholders="1" c4Name="Cliente BP" c4Type="Person" c4Description="Solicita transferencia." label="&lt;font&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="3">
+          <mxCell style="html=1;fontSize=11;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;resizable=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="120" width="160" height="140" as="geometry" />
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="SPA / App Movil" c4Type="Container" c4Technology="React / Flutter" c4Description="Canal digital del cliente." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="4">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="260" y="145" width="180" height="90" as="geometry" />
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="API Gateway" c4Type="Container" c4Technology="API Gateway" c4Description="JWT · rate limit · Correlation-ID." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="5">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="500" y="145" width="180" height="90" as="geometry" />
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="BFF Web / Mobile" c4Type="Container" c4Technology="NestJS" c4Description="Orquesta por canal." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="6">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="740" y="145" width="180" height="90" as="geometry" />
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Transferencias" c4Type="Container" c4Technology="Java/Spring" c4Description="Caso de uso + validacion antifraude." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="7">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="980" y="145" width="200" height="90" as="geometry" />
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="SagaOrchestrator" c4Type="Component" c4Technology="Spring Bean" c4Description="Pasos y compensaciones." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;%c4Description%&lt;/font&gt;" id="8">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#63BEF2;strokeColor=#2086C9;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="620" y="320" width="220" height="90" as="geometry" />
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Plataforma Core" c4Type="External Software System" c4Technology="HTTPS/API" c4Description="Debito / reverso." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;%c4Description%&lt;/font&gt;" id="9">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCCCCC;strokeColor=#736782;fontColor=#2A2A2A;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="320" y="320" width="200" height="90" as="geometry" />
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Red Interbancaria" c4Type="External Software System" c4Technology="HTTPS/API" c4Description="Credito interbancario." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;" id="10">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="940" y="320" width="220" height="90" as="geometry" />
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Eventos de Dominio" c4Type="Container" c4Technology="Pub/Sub + colas" c4Description="Bus de eventos." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="11">
+          <mxCell style="shape=hexagon;size=40;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="620" y="480" width="220" height="90" as="geometry" />
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Auditoria" c4Type="Container" c4Technology="Node.js / Lambda" c4Description="Traza append-only." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="12">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="320" y="480" width="200" height="90" as="geometry" />
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Notificaciones" c4Type="Container" c4Technology="Node.js / Lambda" c4Description="Consulta Prefs y envia canal." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="13">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="940" y="480" width="220" height="90" as="geometry" />
+          </mxCell>
+        </object>
+
+        <mxCell id="14" value="&lt;b&gt;Camino feliz (pasos 1–14)&lt;/b&gt;&lt;br/&gt;Debito Core → credito Red → TransferCompleted → Auditoria + Notificacion → 201 al cliente." style="shape=note;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0369A1;fontColor=#0C4A6E;align=left;spacing=8;size=16;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="420" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="15" value="&lt;b&gt;Compensacion (pasos C1–C6)&lt;/b&gt;&lt;br/&gt;Si falla paso Red: Retry/CB → reverso debito en Core → TransferFailed/Compensated → notifica." style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#78350F;align=left;spacing=8;size=16;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="500" y="640" width="460" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="16" value="&lt;b&gt;Nota&lt;/b&gt;&lt;br/&gt;Idempotency-Key en escrituras.&lt;br/&gt;Detalle componentes: C3/Transferencias." style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#78350F;align=left;spacing=8;size=16;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="640" width="260" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Happy path numbered -->
+        <object placeholders="1" c4Type="Relationship" c4Description="1. Solicita transferencia interbancaria" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="20">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="3" target="4" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="2. POST /transfers (JWT + Idempotency-Key + Correlation-ID)" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="21">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="4" target="5" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="3. Valida JWT · enruta canal" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="22">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="5" target="6" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="4. Orquesta transferencia" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="23">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#047857;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="6" target="7" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="5. Validator + Fraud → inicia saga" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="24">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#047857;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="7" target="8" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="6. Debito cuenta origen (paso 1)" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="25">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#C2410C;strokeWidth=2;labelBackgroundColor=#ffffff;" edge="1" source="8" target="9" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="7. Debito OK" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="26">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;dashed=1;dashPattern=8 4;edgeStyle=orthogonalEdgeStyle;strokeColor=#C2410C;strokeWidth=1.5;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0;entryY=0.75;" edge="1" source="9" target="8" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="420" y="440" />
+                <mxPoint x="600" y="440" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="8. Credito interbancario (paso 2)" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="27">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#334155;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="8" target="10" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="9. Aceptada" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="28">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;dashed=1;dashPattern=8 4;edgeStyle=orthogonalEdgeStyle;strokeColor=#334155;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="10" target="8" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1050" y="440" />
+                <mxPoint x="860" y="440" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="10. Publica TransferCompleted" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="29">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#0F766E;strokeWidth=2;labelBackgroundColor=#ffffff;" edge="1" source="8" target="11" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="11. Persiste traza append-only" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="30">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#0F766E;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="11" target="12" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="12. Entrega evento + consulta Prefs" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="31">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#B45309;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="11" target="13" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="13. Email / SMS / Push confirmacion" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="32">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#B45309;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="13" target="3" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1050" y="600" />
+                <mxPoint x="120" y="600" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="14. 201 Created → Transferencia exitosa" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="33">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;dashed=1;dashPattern=8 4;edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="7" target="4" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1080" y="100" />
+                <mxPoint x="350" y="100" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <!-- Compensation path (dashed amber) -->
+        <object placeholders="1" c4Type="Relationship" c4Description="C1. Timeout / rechazo en Red" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="40">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#78350F;endFill=1;dashed=1;dashPattern=8 4;edgeStyle=orthogonalEdgeStyle;strokeColor=#D97706;strokeWidth=1.5;labelBackgroundColor=#FFFBEB;" edge="1" source="10" target="8" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1100" y="300" />
+                <mxPoint x="840" y="300" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="C2. ResiliencePolicy (Retry · CB)" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="41">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#78350F;endFill=1;dashed=1;dashPattern=8 4;edgeStyle=orthogonalEdgeStyle;strokeColor=#D97706;strokeWidth=1.5;labelBackgroundColor=#FFFBEB;exitX=1;exitY=0.5;entryX=1;entryY=0.25;" edge="1" source="8" target="8" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="880" y="365" />
+                <mxPoint x="880" y="340" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="C3. Compensacion — reverso debito" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="42">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#78350F;endFill=1;dashed=1;dashPattern=8 4;edgeStyle=orthogonalEdgeStyle;strokeColor=#D97706;strokeWidth=1.5;labelBackgroundColor=#FFFBEB;" edge="1" source="8" target="9" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="600" y="280" />
+                <mxPoint x="420" y="280" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="C4. Publica TransferFailed / Compensated" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="43">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#78350F;endFill=1;dashed=1;dashPattern=8 4;edgeStyle=orthogonalEdgeStyle;strokeColor=#D97706;strokeWidth=1.5;labelBackgroundColor=#FFFBEB;" edge="1" source="8" target="11" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="580" y="400" />
+                <mxPoint x="580" y="525" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

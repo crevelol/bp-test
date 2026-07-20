@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" version="29.0.3">
+  <diagram name="Página-1" id="1uRWjJ9XYVFeSYUNX4pH">
+    <mxGraphModel dx="2043" dy="664" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="&lt;b&gt;Deployment — Banca Internet BP (prod AWS)&lt;/b&gt; &amp;nbsp; &lt;i&gt;&amp;lt;&amp;lt;deployment diagram&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;Infra HA Multi-AZ. Capacidades de software en C2. Nombres AWS concretos (ADR-001 / ADR-008)." style="text;html=1;strokeColor=#0B4884;fillColor=#EFF6FF;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=12;fontColor=#0B4884;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1320" height="56" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="Cliente BP" c4Type="Person" c4Description="Cliente de la entidad BP." label="&lt;font&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="3">
+          <mxCell style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];resizable=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="104" width="160" height="140" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="4" value="Edge / DNS" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#E0F2FE;strokeColor=#0369A1;fontColor=#0C4A6E;align=left;verticalAlign=top;spacing=8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="100" width="1130" height="130" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="Route 53" c4Type="Deployment Node" c4Description="DNS / health checks." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="5">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="550" y="125" width="180" height="80" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="CloudFront" c4Type="CDN" c4Description="Assets SPA." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="6">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="827" y="125" width="180" height="80" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="S3" c4Type="Object Storage" c4Description="HTML / CSS / JS." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="7">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="1140" y="120" width="160" height="90" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="AWS WAF" c4Type="Deployment Node" c4Description="OWASP · rate · geo / bot." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="8">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="260" y="260" width="200" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="9" value="AWS Region — produccion" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#FFFFFF;strokeColor=#083F75;fontColor=#083F75;align=left;verticalAlign=top;spacing=10;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="1100" height="720" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="ALB logico (Multi-AZ)" c4Type="Load Balancer — un solo ALB" c4Description="TLS · health checks · auto-healing. Nodos fisicos: AZ-A / AZ-B." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="10">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="220" y="390" width="280" height="90" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="11" value="Availability Zone A" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 4;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;align=left;verticalAlign=top;spacing=8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="520" width="340" height="320" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="ALB nodo AZ-A" c4Type="Deployment Node" c4Description="Parte del ALB Multi-AZ." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="12">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="100" y="555" width="280" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="ECS / Fargate" c4Type="Compute" c4Description="BFF Web · BFF Mobile · Microservicios." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="13">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="100" y="650" width="280" height="80" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="ElastiCache Redis" c4Type="Cache" c4Description="nodo AZ-A." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="14">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="140" y="750" width="200" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="15" value="Availability Zone B" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 4;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;align=left;verticalAlign=top;spacing=8;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="520" width="340" height="320" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="ALB nodo AZ-B" c4Type="Deployment Node" c4Description="Parte del ALB Multi-AZ." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="16">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="470" y="555" width="280" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="ECS / Fargate" c4Type="Compute" c4Description="Replicas BFF + MS." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="17">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="470" y="650" width="280" height="80" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="ElastiCache Redis" c4Type="Cache" c4Description="replica AZ-B." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="18">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="510" y="750" width="200" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Amazon API Gateway" c4Type="API" c4Description="JWT · rate limit · versioning · Correlation ID." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="19">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="827" y="390" width="280" height="90" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="AWS Cloud Map" c4Type="Service discovery" c4Description="Descubrimiento de servicios." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="20">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="827" y="600" width="280" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Secrets Manager + KMS" c4Type="Secrets / cifrado" c4Description="Secretos fuera del codigo." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="21">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="400" y="980" width="280" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="RDS Multi-AZ" c4Type="PostgreSQL / RDBMS" c4Description="Identity · Prefs · Auditoria." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="22">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="710" y="920" width="280" height="80" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Observabilidad" c4Type="CloudWatch · X-Ray · alarms" c4Description="Logs · traces · auto-healing." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="23">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="80" y="930" width="280" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="IdP OAuth 2.0" c4Type="External" c4Description="AuthN / JWT." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;" id="24">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="1200" y="400" width="200" height="80" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Plataforma Core" c4Type="External" c4Description="Cuentas y transacciones." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;%c4Description%&lt;/font&gt;" id="25">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCCCCC;strokeColor=#736782;fontColor=#2A2A2A;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="-268" y="825" width="200" height="80" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Sistema Detalle Cliente" c4Type="External" c4Description="Detalle complementario." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;%c4Description%&lt;/font&gt;" id="26">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCCCCC;strokeColor=#736782;fontColor=#2A2A2A;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="-258" y="480" width="200" height="80" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Amazon SES" c4Type="Email" c4Description="Notificaciones email." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="27">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="1200" y="740" width="200" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Amazon SNS" c4Type="SMS / Push" c4Description="Notificaciones SMS/Push." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;" id="28">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A2D9;strokeColor=#0E7DAD;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="1200" y="830" width="200" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Proveedor Biometria Facial" c4Type="External" c4Description="Liveness / facial." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;" id="29">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="-268" y="600" width="200" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Red Interbancaria" c4Type="External" c4Description="Compensacion." label="&lt;b&gt;%c4Name%&lt;/b&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;" id="30">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#736782;fontColor=#ffffff;align=center;fontSize=11;metaEdit=1;" vertex="1" parent="1">
+            <mxGeometry x="-268" y="710" width="200" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="31" value="&lt;b&gt;Nota — HA / DR / excelencia operativa&lt;/b&gt;&lt;br/&gt;Multi-AZ activo · health checks · auto-scaling Fargate&lt;br/&gt;Backups cross-region · secretos fuera del codigo (KMS)&lt;br/&gt;Ver ADR-001 · ADR-007 · ADR-013" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#78350F;align=left;spacing=8;size=16;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="260" width="340" height="75" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Type="Relationship" c4Description="HTTPS banca web" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="32">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=1.5;labelBackgroundColor=#ffffff;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" source="3" target="6" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="360" y="170" />
+                <mxPoint x="360" y="110" />
+                <mxPoint x="760" y="110" />
+                <mxPoint x="760" y="145" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="HTTPS banca movil / API" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="33">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=1.5;labelBackgroundColor=#ffffff;entryX=0.03;entryY=0.916;entryDx=0;entryDy=0;exitX=0.993;exitY=0.668;exitDx=0;exitDy=0;exitPerimeter=0;entryPerimeter=0;" edge="1" source="3" target="5" parent="1">
+            <mxGeometry x="0.3541" relative="1" as="geometry">
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="origin" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="34">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#334155;strokeWidth=1.25;labelBackgroundColor=#ffffff;" edge="1" source="6" target="7" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="DNS → edge API" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="35">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=1.5;labelBackgroundColor=#ffffff;exitX=-0.006;exitY=0.668;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" source="5" target="8" parent="1">
+            <mxGeometry x="-0.3425" relative="1" as="geometry">
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="filtra" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="36">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="8" target="10" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="nodo fisico AZ-A" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="37">
+          <mxCell style="endArrow=none;startArrow=none;html=1;fontSize=10;fontColor=#404040;edgeStyle=orthogonalEdgeStyle;strokeColor=#64748B;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="10" target="12" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="nodo fisico AZ-B" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="38">
+          <mxCell style="endArrow=none;startArrow=none;html=1;fontSize=10;fontColor=#404040;edgeStyle=orthogonalEdgeStyle;strokeColor=#64748B;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="10" target="16" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="HTTPS" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="39">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=1.5;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" source="10" target="19" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="JWT OK → enruta" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="40">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=1.5;labelBackgroundColor=#ffffff;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" edge="1" source="19" target="13" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="960" y="500" />
+                <mxPoint x="400" y="500" />
+                <mxPoint x="400" y="670" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="JWT OK → enruta" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="41">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=1.5;labelBackgroundColor=#ffffff;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" edge="1" source="19" target="17" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="service discovery" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="42">
+          <mxCell style="endArrow=none;html=1;fontSize=10;fontColor=#404040;edgeStyle=orthogonalEdgeStyle;strokeColor=#334155;strokeWidth=1.25;labelBackgroundColor=#ffffff;" edge="1" source="13" target="20" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="450" y="690" />
+                <mxPoint x="450" y="635" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="lee secretos" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="43">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#334155;strokeWidth=1.25;labelBackgroundColor=#ffffff;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="13" target="21" parent="1">
+            <mxGeometry x="0.7334" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="430" y="690" />
+                <mxPoint x="430" y="905" />
+                <mxPoint x="540" y="905" />
+              </Array>
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="cache lecturas" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="44">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#334155;strokeWidth=1.25;labelBackgroundColor=#ffffff;" edge="1" source="13" target="14" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="cache lecturas" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="45">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#334155;strokeWidth=1.25;labelBackgroundColor=#ffffff;" edge="1" source="17" target="18" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="replica" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="46">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;dashed=1;dashPattern=8 4;edgeStyle=orthogonalEdgeStyle;strokeColor=#64748B;strokeWidth=1.25;labelBackgroundColor=#ffffff;" edge="1" source="14" target="18" parent="1">
+            <mxGeometry x="-0.6471" y="5" relative="1" as="geometry">
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="SQL/TLS" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="47">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#334155;strokeWidth=1.25;labelBackgroundColor=#ffffff;entryX=0.145;entryY=0;entryDx=0;entryDy=3.4799999999999995;entryPerimeter=0;" edge="1" source="13" target="22" parent="1">
+            <mxGeometry x="0.6555" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="410" y="690" />
+                <mxPoint x="410" y="890" />
+                <mxPoint x="751" y="890" />
+              </Array>
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="publica eventos" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="48">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#0F766E;strokeWidth=2;labelBackgroundColor=#ffffff;entryX=0;entryY=0.75;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="13" target="57" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="450" y="690" />
+                <mxPoint x="450" y="870" />
+                <mxPoint x="827" y="870" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="metrics / traces" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="49">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;dashed=1;dashPattern=8 4;edgeStyle=orthogonalEdgeStyle;strokeColor=#64748B;strokeWidth=1.25;labelBackgroundColor=#ffffff;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" edge="1" source="13" target="23" parent="1">
+            <mxGeometry x="0.6522" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="390" y="710" />
+                <mxPoint x="390" y="890" />
+                <mxPoint x="220" y="890" />
+              </Array>
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="valida JWT" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="50">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;dashed=1;dashPattern=8 4;edgeStyle=orthogonalEdgeStyle;strokeColor=#7E22CE;strokeWidth=1.5;labelBackgroundColor=#ffffff;" edge="1" source="19" target="24" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="HTTPS/API" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="51">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#C2410C;strokeWidth=2;labelBackgroundColor=#ffffff;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="13" target="25" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="40" y="710" />
+                <mxPoint x="40" y="865" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="HTTPS/API" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="52">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#C2410C;strokeWidth=2;labelBackgroundColor=#ffffff;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="13" target="26" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="40" y="670" />
+                <mxPoint x="40" y="520" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="HTTPS" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="53">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#334155;strokeWidth=1.25;labelBackgroundColor=#ffffff;" edge="1" source="13" target="29" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="HTTPS/API" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="54">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#334155;strokeWidth=1.25;labelBackgroundColor=#ffffff;" edge="1" source="13" target="30" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="consume" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="55">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#B45309;strokeWidth=1.5;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" source="57" target="27" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Description="consume" label="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="56">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;edgeStyle=orthogonalEdgeStyle;strokeColor=#B45309;strokeWidth=1.5;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" source="57" target="28" parent="1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Amazon Kinesis" c4Type="Container" c4Technology="Pub/Sub + colas." c4Description="Eventos de Dominio" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="57">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontFamily=Helvetica;" vertex="1" parent="1">
+            <mxGeometry x="827" y="780" width="240" height="120" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

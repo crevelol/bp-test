@@ -1,0 +1,77 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "actorBkg": "#23A2D9",
+    "actorBorder": "#0E7DAD",
+    "actorTextColor": "#ffffff",
+    "actorLineColor": "#64748B",
+    "signalColor": "#334155",
+    "signalTextColor": "#020617",
+    "labelBoxBkgColor": "#EFF6FF",
+    "labelBoxBorderColor": "#0B4884",
+    "labelTextColor": "#0B4884",
+    "noteBkgColor": "#FFF2CC",
+    "noteTextColor": "#78350F",
+    "noteBorderColor": "#D6B656",
+    "activationBkgColor": "#63BEF2",
+    "activationBorderColor": "#2086C9",
+    "sequenceNumberColor": "#ffffff"
+  }
+}}%%
+sequenceDiagram
+    autonumber
+    title Dynamic — Transferencia interbancaria (Saga + compensacion)
+
+    actor Cliente as Cliente BP
+    participant SPA as SPA / App Movil
+    participant GW as API Gateway
+    participant BFF as BFF Web / Mobile
+    participant TR as Transferencias
+    participant Saga as SagaOrchestrator
+    participant Core as Plataforma Core
+    participant Red as Red Interbancaria
+    participant Bus as Eventos de Dominio
+    participant Notif as Notificaciones
+    participant Audit as Auditoria
+
+    Note over Cliente,Audit: Flujo runtime. Componentes internos en C3/Transferencias. Resiliencia ADR-003 / ADR-007.
+
+    Cliente->>SPA: Solicita transferencia interbancaria
+    SPA->>GW: POST /transfers (JWT + Idempotency-Key + Correlation-ID)
+    GW->>GW: Valida JWT · rate limit · correlation
+    GW->>BFF: Enruta canal
+    BFF->>TR: Orquesta transferencia
+
+    TR->>TR: TransferValidator + FraudValidation
+    TR->>Saga: Inicia saga (transferId, idempotencyKey)
+
+    rect rgb(224, 242, 254)
+        Note over Saga,Red: Camino feliz
+        Saga->>Core: Debito cuenta origen (paso 1)
+        Core-->>Saga: Debito OK
+        Saga->>Red: Credito / compensacion interbancaria (paso 2)
+        Red-->>Saga: Aceptada
+        Saga->>Bus: Publica TransferCompleted
+    end
+
+    Bus->>Audit: Persiste traza append-only
+    Bus->>Notif: Entrega evento
+    Notif->>Notif: Consulta Preferencias (canal)
+    Notif-->>Cliente: Email / SMS / Push de confirmacion
+    Saga-->>TR: Saga completada
+    TR-->>BFF: 201 Created
+    BFF-->>GW: Respuesta
+    GW-->>SPA: Resultado
+    SPA-->>Cliente: Transferencia exitosa
+
+    rect rgb(254, 243, 199)
+        Note over Saga,Core: Fallo en paso 2 — compensacion
+        Saga->>Red: Credito interbancario (paso 2)
+        Red-->>Saga: Timeout / rechazo
+        Saga->>Saga: ResiliencePolicy (Retry · Circuit Breaker)
+        Saga->>Core: Compensacion — reverso debito (paso 1)
+        Core-->>Saga: Reverso OK
+        Saga->>Bus: Publica TransferFailed / TransferCompensated
+        Bus->>Audit: Persiste fallo + compensacion
+        Bus->>Notif: Notifica resultado al cliente
+    end

@@ -1,0 +1,119 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "lineColor": "#334155",
+    "primaryTextColor": "#020617",
+    "edgeLabelBackground": "#FFFFFF"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "linear",
+    "nodeSpacing": 28,
+    "rankSpacing": 40,
+    "padding": 12
+  }
+}}%%
+flowchart TB
+
+    sysTitle["<b>Deployment — Banca Internet BP (prod AWS)</b> &nbsp; <i>&lt;&lt;deployment diagram&gt;&gt;</i><br/>Infra HA Multi-AZ. Capacidades de software en C2. Nombres AWS concretos (ADR-001 / ADR-008)."]
+
+    cliente(["<b>Cliente BP</b><br/>[Person]"])
+
+    subgraph edge["Edge / DNS"]
+        direction LR
+        r53["<b>Route 53</b><br/>[DNS / health checks]"]
+        cf["<b>CloudFront</b><br/>[CDN]<br/>Assets SPA"]
+        s3["<b>S3</b><br/>[Object Storage]<br/>HTML / CSS / JS"]
+    end
+
+    waf["<b>AWS WAF</b><br/>[Deployment Node]<br/>OWASP · rate · geo / bot"]
+
+    subgraph region["AWS Region — produccion"]
+        direction TB
+
+        subgraph azA["Availability Zone A"]
+            direction TB
+            albA["<b>ALB nodo AZ-A</b><br/>[Deployment Node]<br/>Parte del ALB Multi-AZ"]
+            ecsA["<b>ECS / Fargate</b><br/>[Compute]<br/>BFF Web · BFF Mobile<br/>Microservicios"]
+            redisA[("<b>ElastiCache Redis</b><br/>[Cache]<br/>nodo AZ-A")]
+        end
+
+        subgraph azB["Availability Zone B"]
+            direction TB
+            albB["<b>ALB nodo AZ-B</b><br/>[Deployment Node]<br/>Parte del ALB Multi-AZ"]
+            ecsB["<b>ECS / Fargate</b><br/>[Compute]<br/>Replicas BFF + MS"]
+            redisB[("<b>ElastiCache Redis</b><br/>[Cache]<br/>replica AZ-B")]
+        end
+
+        alb["<b>ALB logico (Multi-AZ)</b><br/>[Load Balancer — un solo ALB]<br/>TLS · health checks · auto-healing<br/><i>Nodos fisicos: AZ-A / AZ-B abajo</i>"]
+        apigw["<b>Amazon API Gateway</b><br/>[API]<br/>JWT · rate limit · versioning · Correlation ID"]
+        cloudmap["<b>AWS Cloud Map</b><br/>[Service discovery]"]
+        secrets["<b>Secrets Manager + KMS</b><br/>[Secrets / cifrado]"]
+        kinesis["<b>Amazon Kinesis</b><br/>[Eventos de Dominio]<br/>Pub/Sub + colas"]
+        rds[("<b>RDS Multi-AZ</b><br/>[PostgreSQL / RDBMS]<br/>Identity · Prefs · Auditoria")]
+        obs["<b>Observabilidad</b><br/>[CloudWatch · X-Ray · alarms]<br/>Logs · traces · auto-healing"]
+    end
+
+    idp["<b>IdP OAuth 2.0</b><br/>[External]"]
+    core["<b>Plataforma Core</b><br/>[External]"]
+    detalle["<b>Sistema Detalle Cliente</b><br/>[External]"]
+    ses["<b>Amazon SES</b><br/>[Email]"]
+    sns["<b>Amazon SNS</b><br/>[SMS / Push]"]
+    face["<b>Proveedor Biometria Facial</b><br/>[External]"]
+    interbancario["<b>Red Interbancaria</b><br/>[External]"]
+
+    notaHa["<b>Nota — HA / DR / excelencia operativa</b><br/>Multi-AZ activo · health checks · auto-scaling Fargate<br/>Backups cross-region · secretos fuera del codigo (KMS)<br/>Ver ADR-001 · ADR-007 · ADR-013"]
+
+    cliente -->|"HTTPS banca web"| cf
+    cliente -->|"HTTPS banca movil / API"| r53
+    cf -->|"origin"| s3
+    r53 -->|"DNS → edge API"| waf
+    waf -->|"filtra"| alb
+    alb --- albA
+    alb --- albB
+    alb -->|"HTTPS"| apigw
+    apigw -->|"JWT OK → enruta"| ecsA
+    apigw -->|"JWT OK → enruta"| ecsB
+    ecsA --- cloudmap
+    ecsB --- cloudmap
+    ecsA -->|"lee secretos"| secrets
+    ecsB -->|"lee secretos"| secrets
+    ecsA -->|"cache lecturas"| redisA
+    ecsB -->|"cache lecturas"| redisB
+    redisA -.->|"replica"| redisB
+    ecsA -->|"SQL/TLS"| rds
+    ecsB -->|"SQL/TLS"| rds
+    ecsA -->|"publica eventos"| kinesis
+    ecsB -->|"publica eventos"| kinesis
+    ecsA -.->|"metrics / traces"| obs
+    ecsB -.->|"metrics / traces"| obs
+    apigw -.->|"valida JWT"| idp
+    ecsA -->|"HTTPS/API"| core
+    ecsB -->|"HTTPS/API"| core
+    ecsA -->|"HTTPS/API"| detalle
+    ecsA -->|"HTTPS"| face
+    ecsA -->|"HTTPS/API"| interbancario
+    kinesis -->|"consume"| ses
+    kinesis -->|"consume"| sns
+
+    classDef titulo fill:#EFF6FF,stroke:#0B4884,color:#0B4884,stroke-width:2px
+    classDef nota fill:#FFF2CC,stroke:#D6B656,color:#78350F,stroke-width:1px
+    classDef persona fill:#083F75,stroke:#06315C,color:#ffffff,stroke-width:2px
+    classDef infra fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef almacen fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef externoProv fill:#8C8496,stroke:#736782,color:#ffffff,stroke-width:2px
+    classDef externoCore fill:#CCCCCC,stroke:#736782,color:#2A2A2A,stroke-width:2px
+    classDef edgeStyle fill:#E0F2FE,stroke:#0369A1,color:#0C4A6E,stroke-width:1px
+    classDef azStyle fill:#F8FAFC,stroke:#64748B,color:#334155,stroke-width:1px,stroke-dasharray: 4 4
+    classDef regionStyle fill:#FFFFFF,stroke:#083F75,color:#083F75,stroke-width:2px,stroke-dasharray: 8 4
+
+    class sysTitle titulo
+    class notaHa nota
+    class cliente persona
+    class r53,cf,waf,alb,albA,albB,apigw,ecsA,ecsB,cloudmap,secrets,kinesis,obs,ses,sns infra
+    class s3,redisA,redisB,rds almacen
+    class idp,face,interbancario externoProv
+    class core,detalle externoCore
+    class edge edgeStyle
+    class azA,azB azStyle
+    class region regionStyle

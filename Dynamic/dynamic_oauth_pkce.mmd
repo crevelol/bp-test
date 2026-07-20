@@ -1,0 +1,50 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "actorBkg": "#23A2D9",
+    "actorBorder": "#0E7DAD",
+    "actorTextColor": "#ffffff",
+    "actorLineColor": "#64748B",
+    "signalColor": "#334155",
+    "signalTextColor": "#020617",
+    "labelBoxBkgColor": "#EFF6FF",
+    "labelBoxBorderColor": "#0B4884",
+    "labelTextColor": "#0B4884",
+    "noteBkgColor": "#FFF2CC",
+    "noteTextColor": "#78350F",
+    "noteBorderColor": "#D6B656",
+    "activationBkgColor": "#63BEF2",
+    "activationBorderColor": "#2086C9",
+    "sequenceNumberColor": "#ffffff"
+  }
+}}%%
+sequenceDiagram
+    autonumber
+    title Dynamic — OAuth 2.0 Authorization Code + PKCE
+
+    actor Cliente as Cliente BP
+    participant App as SPA / App Movil
+    participant IdP as IdP OAuth 2.0
+    participant GW as API Gateway
+    participant BFF as BFF Web / Mobile
+    participant API as Microservicio (ej. Movimientos)
+
+    Note over Cliente,API: Flujo runtime. Decision ADR-011. Capacidades en C2; infra edge en Deployment.
+
+    Cliente->>App: Inicia sesion
+    App->>App: Genera code_verifier + code_challenge (S256)
+    App->>IdP: Authorization request (PKCE + redirect_uri)
+    Cliente->>IdP: Credenciales + MFA (si aplica)
+    IdP-->>App: Authorization code
+    App->>IdP: Token request (code + code_verifier)
+    IdP-->>App: access_token (+ refresh) JWT
+
+    App->>GW: API call Authorization Bearer JWT
+    GW->>IdP: Valida JWT (JWKS / introspect)
+    IdP-->>GW: Token valido
+    GW->>BFF: Enruta + Correlation-ID
+    BFF->>API: Orquesta caso de uso
+    API-->>BFF: Datos
+    BFF-->>GW: Respuesta adaptada al canal
+    GW-->>App: JSON
+    App-->>Cliente: Pantalla autenticada

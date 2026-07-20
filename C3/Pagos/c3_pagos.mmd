@@ -1,0 +1,69 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "lineColor": "#334155",
+    "primaryTextColor": "#020617",
+    "edgeLabelBackground": "#FFFFFF"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "linear",
+    "nodeSpacing": 36,
+    "rankSpacing": 48,
+    "padding": 12
+  }
+}}%%
+
+flowchart TB
+
+    sysTitle["<b>C3 — Componentes: Pagos  <<component diagram>>  Pagos contra Core. Saga + compensaciones. Misma resiliencia que Transferencias.</b>"]
+
+    bff_web_mobile["<b>BFF Web / Mobile</b><br/>[Container: NestJS]<br/>Orquesta pagos del cliente."]
+
+    subgraph scope["Pagos<br/>[Container: Java/Spring]"]
+        direction TB
+        paymentcontroller["<b>PaymentController</b><br/>[Component: Spring MVC]<br/>Endpoints HTTP del contenedor."]
+        paymentservice["<b>PaymentService</b><br/>[Component: Spring Bean]<br/>Caso de uso de pago."]
+        paymentvalidator["<b>PaymentValidator</b><br/>[Component: Spring Bean]<br/>Limites, fondos, MFA step-up."]
+        fraudvalidation["<b>FraudValidation</b><br/>[Component: Spring Bean]<br/>Reglas antifraude previas a la saga."]
+        sagaorchestrator["<b>SagaOrchestrator</b><br/>[Component: Spring Bean]<br/>Orquesta pasos y compensaciones."]
+        corebankingadapter["<b>CoreBankingAdapter</b><br/>[Component: Spring Bean]<br/>Ejecuta el pago en Core."]
+        resiliencepolicy["<b>ResiliencePolicy</b><br/>[Component: Spring Bean]<br/>Circuit Breaker · Retry · Idempotency Key."]
+        domaineventpublisher["<b>DomainEventPublisher</b><br/>[Component: Spring Bean]<br/>Publica eventos de dominio / auditoria."]
+    end
+
+    plataforma_core["<b>Plataforma Core</b><br/>[External Software System: HTTPS/API]<br/>Ejecuta pago."]
+    eventos_de_dominio{{"<b>Eventos de Dominio</b><br/>[Container: Pub/Sub + colas]<br/>Acciones auditables y notificaciones."}}
+
+    nota["<b>Nota — Resiliencia</b><br/>Circuit Breaker · Retry · Idempotency Key<br/>(ADR-007 / Dynamic)"]
+
+    bff_web_mobile -->|"Orquesta pagos<br/>[JSON/HTTPS]"| paymentcontroller
+    paymentcontroller -->|"Delega caso de uso"| paymentservice
+    paymentservice -->|"Valida pago"| paymentvalidator
+    paymentvalidator -->|"Evalua antifraude"| fraudvalidation
+    fraudvalidation -->|"Inicia saga"| sagaorchestrator
+    sagaorchestrator -->|"Aplica politicas de resiliencia"| resiliencepolicy
+    sagaorchestrator -->|"Ejecuta paso Core"| corebankingadapter
+    sagaorchestrator -->|"Publica resultado"| domaineventpublisher
+    corebankingadapter -->|"Ejecuta pago<br/>[HTTPS/API]"| plataforma_core
+    domaineventpublisher -->|"Publica eventos de dominio<br/>[async]"| eventos_de_dominio
+    resiliencepolicy -.->|"Circuit Breaker / Retry / Idempotency"| nota
+
+
+    classDef titulo fill:#EFF6FF,stroke:#0B4884,color:#0B4884,stroke-width:2px
+    classDef estiloNota fill:#FFF2CC,stroke:#D6B656,color:#78350F,stroke-width:1px
+    classDef persona fill:#083F75,stroke:#06315C,color:#ffffff,stroke-width:2px
+    classDef componente fill:#63BEF2,stroke:#2086C9,color:#ffffff,stroke-width:2px
+    classDef contenedor fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef almacen fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef externoProv fill:#8C8496,stroke:#736782,color:#ffffff,stroke-width:2px
+    classDef externoCore fill:#CCCCCC,stroke:#736782,color:#2A2A2A,stroke-width:2px
+    classDef boundaryStyle fill:#FFFFFF,stroke:#666666,color:#333333,stroke-width:2px,stroke-dasharray: 8 4
+
+    class sysTitle titulo
+    class nota estiloNota
+    class paymentcontroller,paymentservice,paymentvalidator,fraudvalidation,sagaorchestrator,corebankingadapter,resiliencepolicy,domaineventpublisher componente
+    class bff_web_mobile contenedor
+    class eventos_de_dominio almacen
+    class plataforma_core externoCore
+    class scope boundaryStyle

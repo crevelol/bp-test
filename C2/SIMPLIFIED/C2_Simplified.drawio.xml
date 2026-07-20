@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" version="29.0.3">
+  <diagram name="Página-1" id="NryDXWh85VR2QNSoI6JH">
+    <mxGraphModel dx="2585" dy="1410" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="&lt;b&gt;C2 — Contenedores (simplificado): Banca Internet BP&lt;/b&gt;   &lt;i&gt;&amp;lt;&amp;lt;container diagram&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;Los microservicios orquestados por BFF Web y BFF Mobile se agrupan en un solo contenedor. Detalle expandido en C2 completo." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#0B4884;fontColor=#0B4884;strokeWidth=2;align=left;spacing=12;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="40" width="1100" height="60" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="Cliente BP" c4Type="Person" c4Description="Cliente de la entidad BP con una o mas cuentas. Consulta movimientos, realiza transferencias y pagos." label="&lt;font&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;" id="3">
+          <mxCell style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];resizable=0;spacing=16;" vertex="1" parent="1">
+            <mxGeometry x="530" y="130" width="200" height="170" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="SistemaBancaInternetBP" c4Type="SystemScopeBoundary" c4Application="Software System" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;&lt;div style=&quot;text-align: left&quot;&gt;%c4Name%&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div style=&quot;text-align: left&quot;&gt;[%c4Application%]&lt;/div&gt;" id="4">
+          <mxCell style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=20;fillColor=none;strokeColor=#083F75;fontColor=#083F75;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;metaEdit=1;rotatable=0;perimeter=rectanglePerimeter;labelPadding=0;allowArrows=0;connectable=0;expand=0;recursiveResize=0;editable=1;pointerEvents=0;absoluteArcSize=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];strokeWidth=2;perimeterSpacing=0;" vertex="1" parent="1">
+            <mxGeometry x="120" y="320" width="1400" height="990" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="SPA Web" c4Type="Container" c4Technology="React" c4Description="Movimientos, transferencias y pagos." label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="5">
+          <mxCell style="shape=mxgraph.c4.webBrowserContainer2;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;strokeColor=#118ACD;fillColor=#23A2D9;strokeColor2=#0E7DAD;fontSize=12;fontColor=#ffffff;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.5,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];resizable=0;spacing=16;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="200" y="385" width="220" height="140" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Contenido Estatico" c4Type="Container" c4Technology="CDN + Object Storage" c4Description="Sirve HTML, CSS y JS de la SPA." label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="6">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="540" y="400" width="220" height="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="App Movil" c4Type="Container" c4Technology="Flutter" c4Description="Banca, onboarding facial y metodos de ingreso." label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="7">
+          <mxCell style="shape=mxgraph.c4.webBrowserContainer2;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;strokeColor=#118ACD;fillColor=#23A2D9;strokeColor2=#0E7DAD;fontSize=12;fontColor=#ffffff;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.5,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];resizable=0;spacing=16;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="830" y="380" width="220" height="140" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="API Gateway" c4Type="Container" c4Technology="API Gateway" c4Description="Routing · JWT validation · Rate limiting · API versioning · Correlation ID." label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="8">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="540" y="560" width="230" height="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="BFF Web" c4Type="Container" c4Technology="NestJS" c4Description="Orquesta y adapta respuestas al SPA." label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="9">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="360" y="720" width="230" height="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="BFF Mobile" c4Type="Container" c4Technology="NestJS" c4Description="Orquesta y adapta payloads al movil (incluye onboarding)." label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="10">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="640" y="720" width="230" height="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Servicios de Dominio" c4Type="Container" c4Technology="Java/Spring (agrupados)" c4Description="Identity · Onboarding · Biometria · Datos Basicos · Movimientos · Transferencias · Pagos · Perfil Detalle · Preferencias. Orquestados por ambos BFF (onboarding/biometria solo desde Mobile)." label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="11">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="400" y="890" width="510" height="160" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="12" value="&lt;b&gt;Nota — Resiliencia Transferencias / Pagos&lt;/b&gt;&lt;br/&gt;Circuit Breaker · Retry · Idempotency Key&lt;br/&gt;&lt;i&gt;No son contenedores; ver ADR-007 / Dynamic.&lt;/i&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#78350F;align=left;verticalAlign=top;spacing=10;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="910" y="700" width="200" height="120" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="Datos de Dominio" c4Type="Container DB" c4Technology="RDBMS + Redis" c4Description="Identity DB · Prefs DB · Cache lecturas estables (Cache-Aside + TTL + invalidacion + Refresh-Ahead)." label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="13">
+          <mxCell style="shape=cylinder3;size=15;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=11;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;metaEdit=1;points=[[0.5,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.5,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];resizable=0;spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="140" y="1010" width="220" height="140" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Eventos de Dominio" c4Type="Container Queue" c4Technology="Pub/Sub + colas" c4Description="Todas las acciones auditables y notificaciones." label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="14">
+          <mxCell style="shape=hexagon;size=50;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;rounded=1;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=11;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;metaEdit=1;points=[[0.5,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.5,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];resizable=0;spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="1190" y="760" width="280" height="140" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Notificaciones" c4Type="Container" c4Technology="Node.js / Lambda" c4Description="Consume eventos; consulta preferencias de canal." label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="15">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="1040" y="1100" width="220" height="105" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Auditoria" c4Type="Container" c4Technology="Node.js / Lambda" c4Description="Persiste traza de acciones del cliente." label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="16">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="1290" y="1100" width="220" height="105" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="IdP OAuth 2.0" c4Type="External Software System" c4Description="Usuarios, credenciales, MFA, tokens PKCE." label="&lt;font&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;" id="17">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontSize=11;spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="1580" y="370" width="230" height="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Plataforma Core" c4Type="External Software System" c4Description="Datos basicos, movimientos y productos." label="&lt;font&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font&gt;&lt;font&gt;%c4Description%&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;" id="18">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#CCCCCC;fontColor=#2A2A2A;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontSize=11;spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="1580" y="720" width="230" height="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Sistema Detalle Cliente" c4Type="External Software System" c4Description="Informacion complementaria del cliente." label="&lt;font&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font&gt;&lt;font&gt;%c4Description%&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;" id="19">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#CCCCCC;fontColor=#2A2A2A;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontSize=11;spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="1580" y="860" width="230" height="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Proveedor Biometria Facial" c4Type="External Software System" c4Description="" label="&lt;font&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;" id="20">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontSize=11;spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="1580" y="1010" width="230" height="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Red Interbancaria" c4Type="External Software System" c4Description="" label="&lt;font&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;" id="21">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontSize=11;spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="1580" y="1140" width="230" height="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Email Provider" c4Type="External Software System" c4Description="" label="&lt;font&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;" id="22">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontSize=11;spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="270" y="1340" width="200" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Push / SMS Provider" c4Type="External Software System" c4Description="" label="&lt;font&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;" id="23">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fontSize=11;spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="1141" y="1340" width="200" height="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTPS" c4Description="Usa banca web" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="24">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#1D4ED8;strokeWidth=1.5;" edge="1" source="3" target="5" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTPS" c4Description="Usa banca movil" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="25">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#1D4ED8;strokeWidth=1.5;" edge="1" source="3" target="7" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="" c4Description="assets" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="26">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#1D4ED8;strokeWidth=1.5;" edge="1" source="5" target="6" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="JSON/HTTPS" c4Description="API" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="27">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#1D4ED8;strokeWidth=1.5;entryX=0;entryY=0.25;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.201;exitY=0.998;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" source="5" target="8" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="JSON/HTTPS" c4Description="API" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="28">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#1D4ED8;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="7" target="8" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="JSON/HTTPS" c4Description="Enruta canal web" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="29">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#1D4ED8;strokeWidth=1.5;" edge="1" source="8" target="9" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="JSON/HTTPS" c4Description="Enruta canal movil" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="30">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#1D4ED8;strokeWidth=1.5;" edge="1" source="8" target="10" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="" c4Description="auth OAuth 2.0 + PKCE" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="31">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;dashed=1;dashPattern=8 4;strokeColor=#7E22CE;strokeWidth=1.5;entryX=0.25;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="5" target="17" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <Array as="points">
+                <mxPoint x="310" y="550" />
+                <mxPoint x="1638" y="550" />
+                <mxPoint x="1638" y="480" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="" c4Description="auth OAuth 2.0 + PKCE" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="32">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;dashed=1;dashPattern=8 4;strokeColor=#7E22CE;strokeWidth=1.5;" edge="1" source="7" target="17" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="" c4Description="valida JWT" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="33">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;dashed=1;dashPattern=8 4;strokeColor=#7E22CE;strokeWidth=1.5;" edge="1" source="8" target="17" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="JSON/HTTPS" c4Description="Orquesta servicios de dominio" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="34">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#047857;strokeWidth=2;" edge="1" source="9" target="11" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="JSON/HTTPS" c4Description="Orquesta servicios de dominio" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="35">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#6D28D9;strokeWidth=2;" edge="1" source="10" target="11" parent="1">
+            <mxGeometry x="-0.5432" y="-15" width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="SQL/TLS · Redis" c4Description="Lee/escribe estado y cache" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="36">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#334155;strokeWidth=1.25;" edge="1" source="11" target="13" parent="1">
+            <mxGeometry x="-0.6" y="-50" width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="" c4Description="provision / asociacion IdP" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="37">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;dashed=1;dashPattern=8 4;strokeColor=#7E22CE;strokeWidth=1.5;entryX=0.75;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" target="17" parent="1">
+            <mxGeometry x="-0.222" width="240" relative="1" as="geometry">
+              <mxPoint x="890" y="890" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <Array as="points">
+                <mxPoint x="890" y="685" />
+                <mxPoint x="1753" y="685" />
+              </Array>
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTPS/API" c4Description="Consulta detalle del cliente" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="38">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#334155;strokeWidth=1.25;" edge="1" source="11" target="19" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTPS/API" c4Description="Verifica liveness / facial" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="39">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#334155;strokeWidth=1.25;exitX=0.837;exitY=0.995;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" source="11" target="20" parent="1">
+            <mxGeometry x="0.3113" width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTPS/API" c4Description="Transferencia interbancaria" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="40">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#334155;strokeWidth=1.25;exitX=0.732;exitY=1.005;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="54" target="21" parent="1">
+            <mxGeometry x="-0.2878" y="3" width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <Array as="points">
+                <mxPoint x="1695" y="1268" />
+              </Array>
+              <mxPoint y="1" as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="SQL/TLS" c4Description="Persiste traza append-only" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="41">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#334155;strokeWidth=1.25;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" source="16" target="54" parent="1">
+            <mxGeometry x="0.7164" width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTPS/API" c4Description="Consulta / ejecuta en Core" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="42">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#C2410C;strokeWidth=2;exitX=1;exitY=0.75;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="11" target="18" parent="1">
+            <mxGeometry x="-0.7127" width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <Array as="points">
+                <mxPoint x="1470" y="1010" />
+                <mxPoint x="1470" y="775" />
+              </Array>
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="" c4Description="Aplica Circuit Breaker / Retry / Idempotency" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="43">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;dashed=1;dashPattern=8 4;strokeColor=#7E22CE;strokeWidth=1.5;" edge="1" source="11" target="12" parent="1">
+            <mxGeometry x="0.4352" width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <Array as="points">
+                <mxPoint x="655" y="870" />
+                <mxPoint x="1010" y="870" />
+              </Array>
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="async" c4Description="Publica eventos de dominio" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="44">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#0F766E;strokeWidth=2;" edge="1" source="11" target="14" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="async" c4Description="Publica eventos authZ relevantes" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="45">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#0F766E;strokeWidth=2;exitX=1;exitY=0.75;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" source="8" target="14" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <Array as="points">
+                <mxPoint x="1320" y="643" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="cola" c4Description="Entrega eventos" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="46">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#B45309;strokeWidth=1.5;exitX=0.086;exitY=0.745;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" source="14" target="15" parent="1">
+            <mxGeometry x="0.5997" width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <Array as="points">
+                <mxPoint x="1150" y="864" />
+              </Array>
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="cola" c4Description="Entrega eventos" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="47">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#B45309;strokeWidth=1.5;" edge="1" source="14" target="16" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="JSON/HTTPS" c4Description="consulta canal" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="48">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#B45309;strokeWidth=1.5;exitX=0;exitY=0.25;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" source="15" target="11" parent="1">
+            <mxGeometry x="-0.393" y="4" width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTPS" c4Description="Envia email" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="49">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#B45309;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" source="15" target="22" parent="1">
+            <mxGeometry x="-0.3952" y="3" width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <Array as="points">
+                <mxPoint x="1040" y="1150" />
+                <mxPoint x="370" y="1150" />
+              </Array>
+              <mxPoint y="-1" as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="HTTPS" c4Description="Envia SMS / Push" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;" id="50">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#B45309;strokeWidth=1.5;" edge="1" source="15" target="23" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="" c4Description="Notifica al cliente" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="51">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#B45309;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" source="22" target="3" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <Array as="points">
+                <mxPoint x="80" y="1390" />
+                <mxPoint x="80" y="215" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Type="Relationship" c4Technology="" c4Description="Notifica al cliente" label="&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;" id="52">
+          <mxCell style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#B45309;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" source="23" target="3" parent="1">
+            <mxGeometry width="240" relative="1" as="geometry">
+              <mxPoint x="40" y="40" as="sourcePoint" />
+              <mxPoint x="80" y="80" as="targetPoint" />
+              <Array as="points">
+                <mxPoint x="1860" y="1410" />
+                <mxPoint x="1860" y="215" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="53" value="" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;endFill=1;elbow=vertical;metaEdit=1;endSize=12;startSize=12;jumpStyle=arc;jumpSize=18;rounded=0;edgeStyle=orthogonalEdgeStyle;align=center;verticalAlign=middle;fontFamily=Helvetica;labelBackgroundColor=#ffffff;strokeColor=#334155;strokeWidth=1.25;exitX=0.732;exitY=1.005;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="11" target="54" parent="1">
+          <mxGeometry x="-0.2878" y="3" width="240" relative="1" as="geometry">
+            <mxPoint x="773" y="1051" as="sourcePoint" />
+            <mxPoint x="1580" y="1223" as="targetPoint" />
+            <mxPoint y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <object placeholders="1" c4Name="BD Auditoria" c4Type="Container DB" c4Technology="PostgreSQL" c4Description="Registro append-only." label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="54">
+          <mxCell style="shape=cylinder3;size=15;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=11;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;metaEdit=1;points=[[0.5,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.5,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];resizable=0;spacing=14;" vertex="1" parent="1">
+            <mxGeometry x="510" y="1180" width="220" height="120" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

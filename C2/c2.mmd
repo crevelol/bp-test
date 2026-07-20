@@ -1,0 +1,182 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "lineColor": "#334155",
+    "primaryTextColor": "#020617",
+    "edgeLabelBackground": "#FFFFFF"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "linear",
+    "nodeSpacing": 36,
+    "rankSpacing": 56,
+    "padding": 12
+  }
+}}%%
+flowchart TB
+
+    sysTitle["<b>C2 — Contenedores: Banca Internet BP</b> &nbsp; <i>&lt;&lt;container diagram&gt;&gt;</i><br/>HA / LB / WAF en Deployment. Ver tablas <b>Leyenda</b> (elementos y colores de flechas)."]
+
+    cliente(["<b>Cliente BP</b><br/>[Person]<br/>Cliente de la entidad BP con una o mas cuentas. Consulta movimientos, realiza transferencias y pagos."])
+
+    subgraph boundary["SistemaBancaInternetBP<br/>[Software System]"]
+        direction TB
+
+        spa["<b>SPA Web</b><br/>[Container: React]<br/>Movimientos, transferencias y pagos."]
+        mobile["<b>App Movil</b><br/>[Container: Flutter]<br/>Banca, onboarding facial y metodos de ingreso."]
+        staticContent["<b>Contenido Estatico</b><br/>[Container: CDN + Object Storage]<br/>Sirve HTML, CSS y JS de la SPA."]
+        gateway["<b>API Gateway</b><br/>[Container: API Gateway]<br/>Routing · JWT validation · Rate limiting · API versioning · Correlation ID."]
+        bffWeb["<b>BFF Web</b><br/>[Container: NestJS]<br/>Orquesta y adapta respuestas al SPA."]
+        bffMobile["<b>BFF Mobile</b><br/>[Container: NestJS]<br/>Orquesta y adapta payloads al movil."]
+
+        identity["<b>Identity Service</b><br/>[Container: Java/Spring]<br/>Asociacion IdP↔Cliente BP y datos de negocio. Credenciales viven en el IdP."]
+        onboarding["<b>Onboarding Service</b><br/>[Container: Java/Spring]<br/>Alta de cliente, activacion de metodos de ingreso e inicializacion de preferencias."]
+        biometric["<b>Biometric Service</b><br/>[Container: Java/Spring]<br/>Facial / liveness en onboarding."]
+        basicos["<b>Datos Basicos</b><br/>[Container: Java/Spring]<br/>Productos, cuentas y catalogos desde el Core."]
+        movimientos["<b>Movimientos</b><br/>[Container: Java/Spring]<br/>Historico desde el Core. Sin cache local."]
+        transferencias["<b>Transferencias</b><br/>[Container: Java/Spring]<br/>Transferencias propias e interbancarias."]
+        pagos["<b>Pagos</b><br/>[Container: Java/Spring]<br/>Procesa pagos del cliente."]
+        perfil["<b>Perfil Detalle</b><br/>[Container: Java/Spring]<br/>Detalle desde sistema independiente. Sin cache."]
+        prefs["<b>Preferencias Notificacion</b><br/>[Container: Java/Spring]<br/>Dueno de canales Email / SMS / Push."]
+
+        identityDb[("<b>Identity DB</b><br/>[Container DB: RDBMS]<br/>IdP subject ↔ Cliente BP. Estado onboarding · ultimo login · dispositivo preferido. Sin usuarios/credenciales/MFA.")]
+        prefsDb[("<b>Prefs DB</b><br/>[Container DB: RDBMS]<br/>Preferencias de canal por cliente.")]
+        redis[("<b>Cache Lecturas Estables</b><br/>[Container DB: Redis]<br/>Datos basicos, productos, catalogos, configs. Cache-Aside + TTL + invalidacion + Refresh-Ahead.")]
+        bus{{"<b>Eventos de Dominio</b><br/>[Container Queue: Pub/Sub + colas]<br/>Todas las acciones auditables y notificaciones."}}
+        notif["<b>Notificaciones</b><br/>[Container: Node.js / Lambda]<br/>Consume eventos; consulta Prefs para el canal."]
+        auditoria["<b>Auditoria</b><br/>[Container: Node.js / Lambda]<br/>Persiste traza de acciones del cliente."]
+        auditdb[("<b>BD Auditoria</b><br/>[Container DB: PostgreSQL]<br/>Registro append-only.")]
+
+        notaResil["<b>Nota — Resiliencia Transferencias / Pagos</b><br/>Circuit Breaker · Retry · Idempotency Key<br/><i>No son contenedores; ver ADR-007 / Dynamic.</i>"]
+    end
+
+    core["<b>Plataforma Core</b><br/>[External Software System]<br/>Datos basicos, movimientos y productos."]
+    detalle["<b>Sistema Detalle Cliente</b><br/>[External Software System]<br/>Informacion complementaria del cliente."]
+    idp["<b>IdP OAuth 2.0</b><br/>[External Software System]<br/>Usuarios, credenciales, MFA, tokens PKCE."]
+    email["<b>Email Provider</b><br/>[External Software System]"]
+    push["<b>Push / SMS Provider</b><br/>[External Software System]"]
+    face["<b>Proveedor Biometria Facial</b><br/>[External Software System]"]
+    interbancario["<b>Red Interbancaria</b><br/>[External Software System]"]
+
+    leyendaElem["<b>Leyenda — Elementos</b><br/>Person — Cliente / actor<br/>Container — App / servicio / BFF / MS<br/>Container DB / Queue — Datos o bus<br/>External System — IdP / providers<br/>External System — Core / Detalle<br/>Boundary — Sistema en alcance<br/>Nota — Aclaracion (no es contenedor)"]
+    leyendaFlechas["<b>Leyenda — Colores de flechas</b><br/>Verde — Orquestacion desde BFF Web<br/>Violeta — Orquestacion desde BFF Mobile<br/>Teal — Publicacion / Eventos de Dominio<br/>Naranja — Llamadas a Plataforma Core<br/>Azul — Flujo API (Cliente / Gateway / BFF)<br/>Morado punteado — OAuth / valida JWT<br/>Ambar — Notificaciones / email / SMS-Push<br/>Slate — DBs / flujos internos restantes<br/>Oro punteado — Nota de resiliencia (ADR-007)"]
+
+    %% --- Azul: Flujo API (Cliente / Gateway / BFF) ---
+    cliente -->|"Usa banca web<br/>[HTTPS]"| spa
+    cliente -->|"Usa banca movil<br/>[HTTPS]"| mobile
+    spa -->|"assets"| staticContent
+    spa -->|"API<br/>[JSON/HTTPS]"| gateway
+    mobile -->|"API<br/>[JSON/HTTPS]"| gateway
+    gateway -->|"Enruta canal web<br/>[JSON/HTTPS]"| bffWeb
+    gateway -->|"Enruta canal movil<br/>[JSON/HTTPS]"| bffMobile
+
+    %% --- Morado punteado: OAuth / valida JWT ---
+    spa -.->|"auth OAuth 2.0 + PKCE"| idp
+    mobile -.->|"auth OAuth 2.0 + PKCE"| idp
+    gateway -.->|"valida JWT"| idp
+
+    %% --- Verde: Orquestacion desde BFF Web ---
+    bffWeb -->|"Orquesta identity<br/>[JSON/HTTPS]"| identity
+    bffWeb --> basicos
+    bffWeb --> movimientos
+    bffWeb --> transferencias
+    bffWeb --> pagos
+    bffWeb --> perfil
+    bffWeb --> prefs
+
+    %% --- Violeta: Orquestacion desde BFF Mobile ---
+    bffMobile -->|"Orquesta identity<br/>[JSON/HTTPS]"| identity
+    bffMobile -->|"Orquesta onboarding<br/>[JSON/HTTPS]"| onboarding
+    bffMobile -->|"Orquesta biometria<br/>[JSON/HTTPS]"| biometric
+    bffMobile -->|"Orquesta datos basicos<br/>[JSON/HTTPS]"| basicos
+    bffMobile -->|"Orquesta movimientos<br/>[JSON/HTTPS]"| movimientos
+    bffMobile -->|"Orquesta transferencias<br/>[JSON/HTTPS]"| transferencias
+    bffMobile -->|"Orquesta pagos<br/>[JSON/HTTPS]"| pagos
+    bffMobile -->|"Orquesta perfil<br/>[JSON/HTTPS]"| perfil
+    bffMobile -->|"Orquesta preferencias<br/>[JSON/HTTPS]"| prefs
+
+    %% --- Slate: DBs / flujos internos ---
+    identity -->|"Lee/escribe mapeo de negocio<br/>[SQL/TLS]"| identityDb
+    identity -.->|"provision / asociacion"| idp
+    onboarding -->|"Asocia cliente con Identity<br/>[JSON/HTTPS]"| identity
+    onboarding -->|"Solicita verificacion facial<br/>[JSON/HTTPS]"| biometric
+    onboarding -->|"Inicializa preferencias<br/>[JSON/HTTPS]"| prefs
+    biometric -->|"Verifica liveness / facial<br/>[HTTPS/API]"| face
+    basicos -->|"Cache-Aside lecturas estables<br/>[Redis]"| redis
+    perfil -->|"Consulta detalle del cliente<br/>[HTTPS/API]"| detalle
+    prefs -->|"Lee/escribe preferencias de canal<br/>[SQL/TLS]"| prefsDb
+    transferencias -->|"Transferencia interbancaria<br/>[HTTPS/API]"| interbancario
+    auditoria -->|"Persiste traza append-only<br/>[SQL/TLS]"| auditdb
+
+    %% --- Naranja: Llamadas a Plataforma Core ---
+    basicos -->|"Consulta productos y cuentas<br/>[HTTPS/API]"| core
+    movimientos -->|"Obtiene historico de movimientos<br/>[HTTPS/API]"| core
+    transferencias -->|"Ejecuta transferencia propia<br/>[HTTPS/API]"| core
+    pagos -->|"Ejecuta pago<br/>[HTTPS/API]"| core
+
+    %% --- Morado punteado: Nota de resiliencia ---
+    transferencias -.->|"Aplica Circuit Breaker / Retry / Idempotency"| notaResil
+    pagos -.->|"Aplica Circuit Breaker / Retry / Idempotency"| notaResil
+
+    %% --- Teal: Publicacion / Eventos de Dominio ---
+    identity -->|"Publica eventos de dominio<br/>[async]"| bus
+    onboarding -->|"Publica eventos de dominio<br/>[async]"| bus
+    biometric -->|"Publica eventos de dominio<br/>[async]"| bus
+    basicos -->|"Publica eventos de dominio<br/>[async]"| bus
+    movimientos -->|"Publica eventos de dominio<br/>[async]"| bus
+    transferencias -->|"Publica eventos de dominio<br/>[async]"| bus
+    pagos -->|"Publica eventos de dominio<br/>[async]"| bus
+    perfil -->|"Publica eventos de dominio<br/>[async]"| bus
+    prefs -->|"Publica eventos de dominio<br/>[async]"| bus
+    gateway -->|"Publica eventos authZ relevantes<br/>[async]"| bus
+
+    %% --- Ambar: Notificaciones / email / SMS-Push ---
+    bus -->|"Entrega eventos<br/>[cola]"| notif
+    bus -->|"Entrega eventos<br/>[cola]"| auditoria
+    notif -->|"consulta canal<br/>[JSON/HTTPS]"| prefs
+    notif -->|"Envia notificacion email<br/>[HTTPS]"| email
+    notif -->|"Envia SMS / Push<br/>[HTTPS]"| push
+    email -->|"Notifica al cliente"| cliente
+    push -->|"Notifica al cliente"| cliente
+
+    classDef titulo fill:#EFF6FF,stroke:#0B4884,color:#0B4884,stroke-width:2px
+    classDef nota fill:#FFF2CC,stroke:#D6B656,color:#78350F,stroke-width:1px
+    classDef persona fill:#083F75,stroke:#06315C,color:#ffffff,stroke-width:2px
+    classDef contenedor fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef almacen fill:#23A2D9,stroke:#0E7DAD,color:#ffffff,stroke-width:2px
+    classDef externoProv fill:#8C8496,stroke:#736782,color:#ffffff,stroke-width:2px
+    classDef externoCore fill:#CCCCCC,stroke:#736782,color:#2A2A2A,stroke-width:2px
+    classDef leyenda fill:#FFFFFF,stroke:#4D4D4D,color:#404040,stroke-width:1px
+    classDef boundaryStyle fill:#FFFFFF,stroke:#083F75,color:#083F75,stroke-width:2px,stroke-dasharray: 8 4
+
+    class sysTitle titulo
+    class notaResil nota
+    class cliente persona
+    class spa,mobile,staticContent,gateway,bffWeb,bffMobile,identity,onboarding,biometric,basicos,movimientos,transferencias,pagos,perfil,prefs,notif,auditoria contenedor
+    class redis,auditdb,bus,identityDb,prefsDb almacen
+    class idp,email,push,face,interbancario externoProv
+    class core,detalle externoCore
+    class leyendaElem,leyendaFlechas leyenda
+    class boundary boundaryStyle
+
+    %% linkStyle index order follows edge declaration order above
+    %% 0-6 Azul API
+    linkStyle 0,1,2,3,4,5,6 stroke:#1D4ED8,stroke-width:1.5px,color:#404040
+    %% 7-9 Morado OAuth
+    linkStyle 7,8,9 stroke:#7E22CE,stroke-width:1.5px,color:#404040,stroke-dasharray:8 4
+    %% 10-16 Verde BFF Web
+    linkStyle 10,11,12,13,14,15,16 stroke:#047857,stroke-width:1.5px,color:#404040
+    %% 17-25 Violeta BFF Mobile
+    linkStyle 17,18,19,20,21,22,23,24,25 stroke:#6D28D9,stroke-width:1.5px,color:#404040
+    %% 26-36 Slate internos (identityDb, provision, onboardingx3, face, redis, detalle, prefsDb, interbancario, auditdb)
+    linkStyle 26,28,29,30,31,32,33,34,35,36 stroke:#334155,stroke-width:1.25px,color:#404040
+    %% 27 Morado provision IdP
+    linkStyle 27 stroke:#7E22CE,stroke-width:1.5px,color:#404040,stroke-dasharray:8 4
+    %% 37-40 Naranja Core
+    linkStyle 37,38,39,40 stroke:#C2410C,stroke-width:2px,color:#404040
+    %% 41-42 Morado resiliencia
+    linkStyle 41,42 stroke:#7E22CE,stroke-width:1.5px,color:#404040,stroke-dasharray:8 4
+    %% 43-52 Teal eventos
+    linkStyle 43,44,45,46,47,48,49,50,51,52 stroke:#0F766E,stroke-width:2px,color:#404040
+    %% 53-59 Ambar notificaciones
+    linkStyle 53,54,55,56,57,58,59 stroke:#B45309,stroke-width:1.5px,color:#404040
